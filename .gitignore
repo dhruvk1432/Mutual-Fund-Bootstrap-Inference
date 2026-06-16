@@ -1,0 +1,71 @@
+# Python / test cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local operating-system files
+.DS_Store
+*.DS_Store
+
+# Private credentials and machine-specific configuration
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.p8
+*.crt
+*.cer
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.netrc
+.pypirc
+credentials*
+*credential*
+*secret*
+*token*
+*password*
+wrds.env
+wrds_credentials*
+
+# WRDS-derived and generated data artifacts
+extended_data/
+build/
+*.npz
+*.npy
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.sqlite
+*.sqlite3
+*.db
+
+# Legacy scratch artifacts retained locally but not published
+legacy/
+
+# LaTeX build products
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz
+paper/*.lof
+paper/*.lot
+paper/*.run.xml
+paper/*.bcf

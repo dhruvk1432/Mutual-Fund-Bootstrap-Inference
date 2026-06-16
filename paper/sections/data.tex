@@ -1,0 +1,21 @@
+The empirical input is a WRDS-derived mutual-fund return panel matched to monthly Carhart factors. The sample is not simulated and is not manually constructed. The data screen has two purposes: to state the period and cross-sectional coverage clearly, and to prevent extreme observations from mechanically determining right-tail inference.
+
+The monthly panel runs from January 1987 through December 2025. That is 468 months, or 39 calendar years of data. The WRDS-derived return matrix has 9,658 fund columns. Because funds enter and exit the sample at different times, the effective baseline cross-section is smaller: after cleaning and requiring at least 60 valid monthly excess returns, 6,764 funds remain for the main bootstrap test.
+
+The first empirical task is therefore a sample audit, not a regression. The screen checks dimensions, finite values, missingness, factor ranges, sample dates, and return magnitudes. The exclusion rule is deliberately asymmetric: monthly excess returns below $-120\%$ or above $100\%$ are excluded from the clean analysis matrix. A roughly $-100\%$ monthly loss is not automatically removed, because a near-total fund loss can be economically possible in a levered or liquidating fund. In this panel, no return falls below the $-120\%$ lower bound; all 74 excluded observations are positive returns above $100\%$. Those gated observations are not used in any reported inferential run because they can mechanically dominate the right tail and are plausible data errors.
+
+\begin{table}[H]
+\centering
+\caption{WRDS-derived panel audit. The primary clean matrix excludes threshold-flagged extreme monthly returns.}
+\input{paper/tables/audit_summary}
+\label{tab:audit}
+\end{table}
+
+Table~\ref{tab:audit} fixes the sample used in the rest of the analysis: January 1987--December 2025, 468 monthly rows, 9,658 fund columns, and 6,764 baseline funds after cleaning and the 60-month rule. The table also shows why the screen is necessary. The raw matrix contains 75 observations with absolute monthly returns above 100\%, but the exclusion rule drops 74 observations: zero below $-120\%$ and 74 above $100\%$. The remaining absolute-value case is a roughly $-100\%$ excess return, which stays in the clean matrix because it does not cross the lower-bound screen. The excluded positive returns are spread across 45 fund columns and 46 calendar months, with the largest value equal to 12,012.4 in monthly excess-return units. This matters because the right tail of alpha statistics is exactly where a small number of bad observations can do the most damage.
+
+The analysis matrix also has a documentation limit. Exact \texttt{crsp\_fundno} and \texttt{crsp\_portno} identifiers are not bundled with the return columns. The month sequence is recovered from the date range, but the fund columns are unlabeled in the analysis array. Consequently, the paper treats the file as a WRDS CRSP mutual-fund extract while being precise about what is contained in the research inputs:
+\begin{quote}
+\input{paper/tables/metadata_gate}
+\end{quote}
+
+This limitation defines the documentation boundary of the analysis matrix. The matrix-level bootstrap does not require fund names, because the inferential object is the cross-sectional right tail. Any future fund-by-fund interpretation, however, would require identifiers alongside the return columns.

@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage[round,authoryear]{natbib}
+\usepackage{setspace}
+
+\onehalfspacing
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\title{Bootstrap Inference for Mutual Fund Alphas:\\Luck, Skill, and the Right Tail}
+\author{Dhruv Kohli\\University of Chicago Booth School of Business}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper asks whether the right tail of mutual fund alpha $t$-statistics is stronger than luck would produce in a large cross-section. The empirical design combines the Carhart four-factor model with the luck-versus-skill bootstrap logic of \citet{kosowski2006}. The WRDS-derived mutual-fund panel covers January 1987 through December 2025, or 468 monthly observations, with 9,658 fund columns and 6,764 funds in the audited baseline test after cleaning and the 60-month observation rule. The data screen flags economically implausible monthly returns, excludes those gated observations from every reported inferential run, and records the limitation that exact fund identifiers are not bundled with the analysis matrix. The evidence is conservative but direct. The audited sample contains impressive individual winners, yet the observed maximum and upper-tail alpha statistics sit well inside the joint zero-alpha bootstrap distribution. Under the Carhart benchmark and the implemented bootstrap design, the apparent winners are statistically indistinguishable from luck. Wild-bootstrap, block-bootstrap, covariance, filter-sensitivity, factor-sensitivity, and subperiod checks do not overturn that conclusion. The paper therefore replaces a fund-level winner narrative with a transparent cross-sectional test of whether apparent mutual-fund stars survive the luck benchmark.
+\end{abstract}
+
+\section{Introduction}
+\input{paper/sections/introduction}
+
+\section{Literature and Methodological Positioning}
+\input{paper/sections/literature}
+
+\section{Data and Sample Construction}
+\input{paper/sections/data}
+
+\section{Bootstrap Design and Null Construction}
+\input{paper/sections/methods}
+
+\section{Empirical Results}
+\input{paper/sections/results}
+
+\section{Robustness and Sensitivity}
+\input{paper/sections/robustness}
+
+\section{Limitations}
+\input{paper/sections/limitations}
+
+\section{Conclusion}
+\input{paper/sections/conclusion}
+
+\appendix
+\section{Algorithmic Details}
+\input{paper/sections/appendix_algorithms}
+
+\bibliographystyle{plainnat}
+\bibliography{paper/references}
+
+\end{document}

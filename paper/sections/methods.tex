@@ -1,0 +1,35 @@
+The econometric design has one purpose: compare the best observed funds with the best funds that would appear under a zero-alpha world. For fund $i$ and month $t$, the baseline return model is
+\begin{equation}
+R_{i,t}=\alpha_i+\beta_i^\top F_t+\varepsilon_{i,t},
+\end{equation}
+where $R_{i,t}$ is monthly excess return and $F_t$ contains market, size, value, and momentum factors. A fund enters the baseline cross-section when it has at least 60 nonmissing monthly observations in the clean matrix.
+
+For each fund, the ordinary least squares estimator is
+\begin{equation}
+\hat b_i=(X_i^\top X_i)^{-1}X_i^\top y_i,
+\end{equation}
+and the baseline studentized alpha statistic is
+\begin{equation}
+t_i=\hat\alpha_i/\widehat{\mathrm{se}}(\hat\alpha_i).
+\end{equation}
+OLS standard errors are the baseline because they match the classical mutual-fund bootstrap comparison. That choice is not a claim that OLS errors are perfect for monthly fund returns. To study whether the observed tail is mainly a studentization artifact, the robustness section recomputes the same order statistics with HC3 and Newey--West standard errors.
+
+The joint null is
+\begin{equation}
+H_0:\alpha_i=0\quad \text{for every fund }i.
+\end{equation}
+This null is stronger and more relevant than asking whether one fund is significant in isolation. The test statistics are order statistics of the cross-sectional $t$-statistic distribution: the maximum and selected upper percentiles. To verify whether the observed top funds are unusual, each bootstrap draw creates a new no-alpha panel, re-estimates every fund, and records the same order statistics. Bootstrap $p$-values use the plus-one correction,
+\begin{equation}
+p_j=\frac{1+\#\{b:T_{j,b}^\ast\geq T_j^{obs}\}}{B+1},
+\end{equation}
+and Monte Carlo standard errors are reported as $\sqrt{p_j(1-p_j)/(B+1)}$.
+
+The primary cross-sectional residual bootstrap is designed to keep the calendar panel structure visible. It estimates the factor model, recenters residuals fund-by-fund, draws common month indices with replacement, pairs those sampled factor rows with sampled residual rows, constructs pseudo-returns under $\alpha_i=0$, and re-estimates all fund regressions. Common month draws are used because mutual funds share market months. A draw that resamples funds independently would break the main common-shock structure that the cross-section actually experienced.
+
+The baseline degrees of freedom are the number of valid sampled observations minus the number of estimated parameters. The older unique-month degrees-of-freedom adjustment is kept only as a robustness column because it changes the statistic in a nonstandard way. That column answers a sensitivity question; it is not the main specification.
+
+The analysis then varies the main researcher choices. To verify whether the 60-month fund filter drives the conclusion, the same cross-sectional residual bootstrap is rerun with 36-, 60-, and 120-month entry rules. To verify whether apparent alpha is compensation for omitted factor exposure, the baseline fund universe is held fixed and the factor set is changed. This is important: changing the factor model while also changing the fund universe would mix two mechanisms. The factor-sensitivity exercise therefore isolates benchmark choice from sample-selection choice.
+
+The wild bootstrap asks a different question. Instead of resampling calendar months, it multiplies recentered residuals by random weights and then rebuilds no-alpha pseudo-returns. The implementation uses the standard two-point Mammen distribution, with Rademacher and time-clustered multiplier variants as robustness. The full-clean-sample wild run uses every audited fund with enough observations to estimate a regression. This test asks whether the 60-month baseline is hiding evidence by excluding short-lived funds. Independent fund-time wild weights are useful for heteroskedasticity-oriented checks, but they do not preserve residual cross-correlation across funds. The time-clustered multiplier variant is included to study common calendar shocks more directly.
+
+Finally, the subperiod analysis is deliberately labeled exploratory. The data begin in 1987, so a literal pre-law test around major anti-insider-trading statutes is not credible: the available pre-window is too short for a four-factor bootstrap. Instead, the paper studies within-sample information and crisis windows, including pre- and post-Reg FD windows and pre- and post-GFC windows. These tests are reported with Holm adjustments and Monte Carlo-error flags. A window only supports a strong period-specific statement if the raw and adjusted evidence reject the joint null and the result is not borderline.

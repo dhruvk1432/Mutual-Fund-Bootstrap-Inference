@@ -1,0 +1,122 @@
+Robustness checks separate implementation choices from economic interpretation. The first concern is studentization. A fund can look more or less exceptional depending on how its alpha standard error is estimated. To study that concern, Table~\ref{tab:cov} recomputes the observed order statistics using OLS, HC3, and Newey--West standard errors.
+
+\begin{table}[H]
+\centering
+\caption{Observed order statistics under alternative alpha standard errors.}
+\input{paper/tables/robust_covariances}
+\label{tab:cov}
+\end{table}
+
+The maximum statistic remains large under every covariance rule, while the 99th and 95th percentiles stay in the same broad range. This tells us that the visual existence of a right tail is not created by one standard-error convention. It does not by itself establish skill; it simply says the next question still has to be answered with a joint-null bootstrap.
+
+The next check asks whether the main conclusion is an artifact of the 60-month baseline filter. To verify this, Table~\ref{tab:filter-sensitivity} reruns the same cross-sectional residual bootstrap with looser and stricter fund-history requirements. The economic issue is survivorship. A strict filter can remove short-lived funds, while a loose filter can admit noisier alpha estimates. A robust conclusion should not depend on choosing one of these filters after seeing the result.
+
+\begin{table}[H]
+\centering
+\caption{Filter sensitivity: cross-sectional bootstrap $p$-values.}
+\input{paper/tables/filter_sensitivity}
+\label{tab:filter-sensitivity}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{paper/figures/fig_filter_sensitivity.pdf}
+\caption{Filter-threshold sensitivity for maximum and 99th-percentile bootstrap $p$-values.}
+\label{fig:filter-sensitivity}
+\end{figure}
+
+The filter table should be read as a research-design diagnostic. If the strict rule produced significance while the loose rule did not, the paper would have to frame the evidence as filter-sensitive rather than as broad skill evidence. Figure~\ref{fig:filter-sensitivity} makes this comparison visible by placing the same upper-tail statistics on one scale.
+
+The factor-specification check asks a different question: are the apparent winners skilled, or are they earning returns that the baseline factor model fails to absorb? To verify this, Table~\ref{tab:factor-sensitivity} keeps the baseline 60-month fund universe fixed and reruns the bootstrap under the Carhart model, a three-factor model without momentum, a specification without HML, and a CAPM-only appendix stress test.
+
+\begin{table}[H]
+\centering
+\caption{Factor-specification sensitivity on the baseline fund universe.}
+\resizebox{\textwidth}{!}{\input{paper/tables/factor_sensitivity}}
+\label{tab:factor-sensitivity}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{paper/figures/fig_factor_sensitivity.pdf}
+\caption{Factor-specification sensitivity for maximum and 99th-percentile bootstrap $p$-values.}
+\label{fig:factor-sensitivity}
+\end{figure}
+
+This is the most direct omitted-factor test in the paper. If dropping a factor flips the inference, the right interpretation is not that the omitted-factor model is better. It is that alpha is model-dependent, and that any economic claim must be tied to the benchmark used to define abnormal performance.
+
+Table~\ref{tab:boot-robust} asks whether the bootstrap conclusion depends on implementation choices after the extreme-return gate has been applied. The primary column is the clean-matrix cross-sectional residual bootstrap with standard degrees of freedom. The unique-dof column retains the older nonstandard degrees-of-freedom rule as a sensitivity check. The block column asks whether a simple one-year moving-block resampling changes the conclusion.
+
+\begin{table}[H]
+\centering
+\caption{Bootstrap robustness: $p$-values across resampling and data choices.}
+\input{paper/tables/bootstrap_robustness}
+\label{tab:boot-robust}
+\end{table}
+
+The main message is stable. The primary and block-bootstrap columns both produce high $p$-values for the maximum and upper percentiles. The unique-dof column is lower for the 99.5\% and 99\% percentiles, which is informative because it shows that the older degrees-of-freedom rule can materially change tail calibration. It still does not turn the evidence into a strong right-tail rejection, and that is why the standard degrees-of-freedom rule remains the baseline.
+
+The wild bootstrap checks a different failure mode. Residual resampling asks what happens when calendar residual rows are resampled. Wild bootstrapping asks whether the conclusion changes when residual magnitudes are preserved but signs or multiplier weights generate the no-alpha world. Table~\ref{tab:wild} reports the maximum statistic under standard Mammen weights, time-clustered Mammen weights, and Rademacher weights.
+
+\begin{table}[H]
+\centering
+\caption{Wild-bootstrap robustness for the maximum statistic.}
+\input{paper/tables/wild_robustness}
+\label{tab:wild}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{paper/figures/fig_wild_null.pdf}
+\caption{Wild-bootstrap null distribution for the maximum statistic using standard Mammen weights.}
+\label{fig:wild}
+\end{figure}
+
+The wild-bootstrap $p$-values are lower than the primary residual-bootstrap $p$-value, but they remain far above conventional rejection levels. Figure~\ref{fig:wild} shows why: the observed maximum is large, but it remains a plausible draw from the wild-bootstrap null. This check is useful because it prevents the paper from relying on one resampling design, while also avoiding the false claim that independent fund-time multipliers preserve all cross-sectional dependence.
+
+The full-sample wild bootstrap extends this logic to the unfiltered clean panel. To verify whether the 60-month baseline excludes economically important short-lived funds, Table~\ref{tab:full-wild} reruns the wild bootstrap on every clean fund with enough observations for a regression. The table also reports how many fund-level bootstrap $p$-values fall below 0.05 compared with the count expected under a uniform null.
+
+\begin{table}[H]
+\centering
+\caption{Full-clean-sample wild bootstrap.}
+\resizebox{\textwidth}{!}{\input{paper/tables/full_sample_wild}}
+\label{tab:full-wild}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{paper/figures/fig_full_sample_wild_null.pdf}
+\caption{Full-clean-sample wild-bootstrap null distribution for the maximum statistic.}
+\label{fig:full-wild}
+\end{figure}
+
+This check matters because short-lived funds can create noisy extreme statistics, while a correct joint-null benchmark also creates noisy extreme statistics. The question is not whether the full sample has larger raw maxima; it is whether those maxima remain unusual relative to a null distribution calibrated to the same full sample.
+
+The subperiod analysis asks a final, more tentative question. If the full sample does not reject the joint null, are there windows where the right tail looks stronger? To study that possibility, Table~\ref{tab:subperiods} repeats the bootstrap in pre-Reg FD, post-Reg FD/pre-GFC, pre-GFC, post-GFC, and 2020--2025 pandemic/post-pandemic windows.
+
+\begin{table}[H]
+\centering
+\caption{Exploratory subperiod bootstrap evidence.}
+\resizebox{\textwidth}{!}{\input{paper/tables/subperiods}}
+\label{tab:subperiods}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{paper/figures/fig_subperiods.pdf}
+\caption{Exploratory subperiod $p$-values for maximum and 99th-percentile statistics.}
+\label{fig:subperiods}
+\end{figure}
+
+The subperiod evidence does not change the paper's conclusion. The maximum-statistic $p$-values are evaluated within each pre-specified window, and the right-tail evidence is not treated as robust unless it survives both the window-specific bootstrap and the multiplicity adjustment. Figure~\ref{fig:subperiods} is included to make that comparison visible. It also clarifies why the paper avoids claims such as ``skill disappeared after the GFC.'' The data can support exploratory subperiod descriptions, but not causal regime statements.
+
+Table~\ref{tab:subperiod-contrasts} reports the sharper version of the same question. For each window it compares the observed maximum with the average and upper tail of that window's own bootstrap null, then reports raw and Holm-adjusted $p$-values. This prevents the paper from treating a visually stronger pre-period right tail as evidence of skill unless it is also strong relative to the luck distribution for that exact period.
+
+\begin{table}[H]
+\centering
+\caption{Exploratory subperiod contrasts with multiplicity adjustment.}
+\resizebox{\textwidth}{!}{\input{paper/tables/subperiod_contrasts}}
+\label{tab:subperiod-contrasts}
+\end{table}
+
+The anti-insider-trading-law split is not run as a formal test. The panel begins in 1987, so the available pre-ITSFEA window is too short to support credible four-factor bootstrap inference. The paper records that feasibility limit rather than turning a short and underpowered historical slice into an empirical claim.

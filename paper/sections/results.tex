@@ -1,0 +1,45 @@
+\subsection*{Observed Alpha Distribution}
+
+The first result is deliberately descriptive. Before asking whether the best funds are unusually good, the baseline factor regressions show what the observed alpha distribution looks like. Table~\ref{tab:ols} reports the baseline cross-section after the 60-month filter. The average alpha is negative, the mean and median $t$-statistics are both below zero, and yet the maximum $t$-statistic is large. That combination is exactly why the paper uses order-statistic inference: the average fund looks weak, but the best observed fund can still look impressive in a large universe.
+
+\begin{table}[H]
+\centering
+\caption{Fund-level four-factor OLS summary on the audited primary matrix.}
+\input{paper/tables/ols_summary}
+\label{tab:ols}
+\end{table}
+
+Figure~\ref{fig:tstats} shows the same point visually. The distribution is centered to the left of zero, but both tails are wide. The right tail contains funds that would be tempting to describe as skilled if viewed one at a time. The left tail is a useful warning: extreme underperformance is also common in a large noisy panel, so the paper should not turn tail observations into a skill story without a joint-null benchmark.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{paper/figures/fig_tstat_histogram.pdf}
+\caption{Distribution of fund-level alpha $t$-statistics in the audited baseline sample.}
+\label{fig:tstats}
+\end{figure}
+
+\subsection*{Primary Joint-Null Test}
+
+The main test asks whether those right-tail statistics exceed what the no-alpha world can generate. To verify this, Table~\ref{tab:main-bootstrap} compares the observed maximum and upper percentiles with the configured cross-sectional residual-bootstrap draws. Each draw preserves the factor model structure, imposes zero alpha, resamples common calendar months, and then re-estimates every fund. The resulting $p$-value is therefore a statement about the best funds in the cross-section, not about a randomly selected fund.
+
+\begin{table}[H]
+\centering
+\caption{Primary cross-sectional residual bootstrap.}
+\input{paper/tables/main_bootstrap}
+\label{tab:main-bootstrap}
+\end{table}
+
+The table gives the central empirical answer. The observed maximum and upper-percentile statistics look large when read fund by fund, but the generated bootstrap $p$-values show whether they are large relative to the right tail produced by the joint zero-alpha null. The right-tail statistics are not borderline failures to reject; they are far from conventional rejection thresholds. Within the audited WRDS-derived panel, the Carhart benchmark, and the implemented bootstrap design, the best observed funds are statistically indistinguishable from the best funds that luck alone generates under the joint zero-alpha null.
+
+The Monte Carlo standard errors reinforce the same point. They are below one percentage point for the reported statistics, while the $p$-values are nowhere near 0.05 or 0.10. The result therefore does not depend on simulation noise at the decision boundary.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{paper/figures/fig_bootstrap_null.pdf}
+\caption{Selected cross-sectional bootstrap null distributions. Red reference lines mark observed order statistics.}
+\label{fig:bootstrap-null}
+\end{figure}
+
+Figure~\ref{fig:bootstrap-null} makes the table auditable. The red lines mark the observed statistics, while the grey distributions show the no-alpha bootstrap outcomes. For the maximum and upper-tail percentiles, the observed values sit well inside the bootstrap reference distribution rather than in its rejection tail. This is the visual version of the main finding: in a cross-section this large, luck alone often generates very strong-looking winners.
+
+The result should be read narrowly but not weakly. It is evidence about this audited WRDS-derived matrix under the Carhart model and the stated bootstrap design. It is not evidence that no manager can ever have skill, and it does not remove the joint-hypothesis problem from asset pricing. It does say that this particular right tail does not survive the discipline needed to turn impressive fund-level $t$-statistics into a cross-sectional skill claim.

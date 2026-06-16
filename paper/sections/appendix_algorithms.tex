@@ -1,0 +1,7 @@
+\paragraph{Data audit.} The audit exists to prevent data errors from becoming alpha evidence. It loads the WRDS-derived return and factor matrices, reconstructs the month index from the metadata summary, flags monthly excess returns below $-120\%$ or above $100\%$, records the flagged observations, and sets those entries to missing in the primary matrix.
+
+\paragraph{Cross-sectional residual bootstrap.} This is the primary test because it recreates the cross-section under the joint zero-alpha null. Estimate the factor model fund by fund. Recenter residuals within each fund. For each bootstrap draw, sample common month indices with replacement, pair the sampled factor rows and residual rows, construct no-alpha pseudo-returns, re-estimate all fund regressions, and store the selected order statistics.
+
+\paragraph{Wild bootstrap.} The wild bootstrap checks whether the conclusion depends on residual resampling. Estimate the factor model on the original calendar. Recenter residuals. Draw either independent fund-time weights or common time weights, multiply residuals by those weights, add fitted factor returns under zero alpha, re-estimate, and store order statistics.
+
+\paragraph{Verification.} The replication workflow regenerates tables and figures from the results file, compiles the manuscript, and checks that the clean matrix contains no unreviewed extreme returns. It also checks that required figures are present and that the compiled document has no unresolved references or citations.

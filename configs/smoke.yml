@@ -1,0 +1,47 @@
+seed: 20260616
+min_obs: 60
+percentiles: [100, 99.5, 99, 98, 97, 95, 90]
+factor_names: ["Mkt-RF", "SMB", "HML", "UMD"]
+audit_dir: build/audit
+data_file: retmat_clean.npz
+factor_file: ff4fac_clean.npz
+replications:
+  cross_sectional: 40
+  wild: 40
+  full_sample_wild: 40
+  sensitivity: 25
+  subperiod: 30
+  robustness: 25
+bootstrap:
+  max_invalid_rate: 0.005
+  wild_weights: ["mammen", "rademacher"]
+  clustered_wild: true
+robust_covariances:
+  - {name: "OLS", cov_type: "ols"}
+  - {name: "HC3", cov_type: "hc3"}
+  - {name: "NW(3)", cov_type: "nw", lags: 3}
+  - {name: "NW(6)", cov_type: "nw", lags: 6}
+  - {name: "NW(12)", cov_type: "nw", lags: 12}
+subperiods:
+  - {name: "Pre-Reg FD", start: "1987-01", end: "2000-09", min_obs: 60}
+  - {name: "Post-Reg FD / Pre-GFC", start: "2000-10", end: "2007-12", min_obs: 36}
+  - {name: "Pre-GFC", start: "1987-01", end: "2007-12", min_obs: 60}
+  - {name: "Post-GFC", start: "2010-01", end: "2025-12", min_obs: 60}
+  - {name: "Pandemic/Post-pandemic", start: "2020-01", end: "2025-12", min_obs: 36}
+skipped_subperiods:
+  - {name: "ITSFEA 1988 feasibility", start: "1987-01", end: "1988-11", min_obs: 36, reason: "The panel begins in 1987, leaving too few pre-law months for credible four-factor bootstrap inference."}
+filter_sensitivity:
+  - {name: "Loose 36m", min_obs: 36}
+  - {name: "Baseline 60m", min_obs: 60}
+  - {name: "Strict 120m", min_obs: 120}
+factor_sensitivity:
+  - {name: "Carhart 4F", factors: ["Mkt-RF", "SMB", "HML", "UMD"]}
+  - {name: "FF3 / no UMD", factors: ["Mkt-RF", "SMB", "HML"]}
+  - {name: "No HML", factors: ["Mkt-RF", "SMB", "UMD"]}
+  - {name: "CAPM only", factors: ["Mkt-RF"]}
+full_sample_wild:
+  min_obs: 8
+  variants:
+    - {name: "Mammen independent", weight_type: "mammen", clustered_time: false}
+    - {name: "Mammen time-clustered", weight_type: "mammen", clustered_time: true}
+    - {name: "Rademacher independent", weight_type: "rademacher", clustered_time: false}
